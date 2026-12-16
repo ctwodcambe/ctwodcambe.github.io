@@ -509,6 +509,49 @@ a:focus-visible { outline: 2px solid var(--branco); outline-offset: 3px; border-
   .card:hover { border-color: var(--linha-lima); }
 }
 
+/* ---------- Efeitos ao rolar (anima.js liga a classe .js no <html>) ---------- */
+.js [data-anima] {
+  opacity: 0;
+  transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);
+  transition-delay: var(--atraso, 0ms);
+}
+.js [data-anima="sobe"] { transform: translateY(34px); }
+.js [data-anima="esq"] { transform: translateX(-38px); }
+.js [data-anima="cresce"] { transform: scale(.92); }
+.js [data-anima].visivel { opacity: 1; transform: none; }
+
+/* entrada do topo, assim que a página abre */
+@keyframes entra { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes risca { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.js .hero .barras, .js .hero h1, .js .hero__sub, .js .hero .botao, .js .hero__nota {
+  animation: entra .8s cubic-bezier(.2,.7,.2,1) both;
+}
+.js .hero h1 { animation-delay: .08s; }
+.js .hero__sub { animation-delay: .22s; }
+.js .hero .botao { animation-delay: .36s; }
+.js .hero__nota { animation-delay: .5s; }
+
+/* o botão verde respira de leve, chamando o clique */
+@keyframes respira { 0%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 0 0 rgba(169,214,60,.35); } 50% { box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 0 10px rgba(169,214,60,0); } }
+.js .botao:not(.botao--linha) { animation-name: entra, respira; animation-duration: .8s, 2.6s; animation-delay: .36s, 1.4s; animation-iteration-count: 1, infinite; animation-fill-mode: both, none; }
+.js main .dobra .botao:not(.botao--linha) { animation-name: respira; animation-duration: 2.6s; animation-delay: 1s; animation-iteration-count: infinite; animation-fill-mode: none; }
+
+/* fotos e cards se mexem ao passar o mouse */
+.galeria img { transition: transform .4s ease, border-color .4s ease, opacity .7s ease; }
+@media (hover: hover) {
+  .galeria img:hover { transform: scale(1.04) rotate(-.6deg); border-color: var(--linha-lima); }
+  .depo { transition: border-color .3s ease, transform .3s ease; }
+  .depo:hover { border-color: var(--linha-lima); transform: translateY(-3px); }
+}
+
+/* barra de leitura no topo */
+.progresso {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 50;
+  background: var(--lima);
+  transform: scaleX(0); transform-origin: 0 50%;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
