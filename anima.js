@@ -11,8 +11,45 @@
   if (calmo || !('IntersectionObserver' in window)) {
     raiz.classList.remove('js');
   } else {
+    // quebra o título em palavras (mantém as cores e as barras "//")
+    const quebra = titulo => {
+      let i = 0;
+      const anda = no => {
+        for (const filho of [...no.childNodes]) {
+          if (filho.nodeType === 3) {
+            const pedacos = filho.textContent.split(/(\s+)/);
+            const frag = document.createDocumentFragment();
+            for (const p of pedacos) {
+              if (!p) continue;
+              if (/^\s+$/.test(p)) { frag.append(p); continue; }
+              const s = document.createElement('span');
+              s.className = 'palavra';
+              s.style.setProperty('--i', i++);
+              s.textContent = p;
+              frag.append(s);
+            }
+            filho.replaceWith(frag);
+          } else if (filho.nodeType === 1 && filho.classList.contains('barras')) {
+            filho.classList.add('palavra', 'palavra--barras');
+            filho.style.setProperty('--i', i++);
+          } else if (filho.nodeType === 1) {
+            anda(filho);
+          }
+        }
+      };
+      anda(titulo);
+    };
+    document.querySelectorAll('main .titulo-secao, .hero h1').forEach(quebra);
+
+    // título principal: entra palavra por palavra assim que a página abre
+    const h1 = document.querySelector('.hero h1');
+    if (h1) {
+      h1.dataset.anima = 'palavras';
+      requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('visivel')));
+    }
+
     const grupos = [
-      ['main .titulo-secao', 'esq'],
+      ['main .titulo-secao', 'palavras'],
       ['.apoio, main .texto, .fecho, .nota-google, .videos__dica, .final__sua', 'sobe'],
       ['.motivos .card, .tempos .card, .ganhos .card, .aula__parte, .lista-sim li, .depo, .grade__dia, .faq details', 'sobe'],
       ['.galeria img, .videos, .onde__mapa', 'cresce'],
@@ -30,7 +67,7 @@
 
     // um bloco dentro de outro bloco animado não anima de novo
     for (let k = alvos.length - 1; k >= 0; k--) {
-      if (alvos[k].parentElement.closest('[data-anima]')) {
+      if (alvos[k].dataset.anima !== 'palavras' && alvos[k].parentElement.closest('[data-anima]')) {
         delete alvos[k].dataset.anima;
         alvos.splice(k, 1);
       }

@@ -520,20 +520,33 @@ a:focus-visible { outline: 2px solid var(--branco); outline-offset: 3px; border-
 .js [data-anima="cresce"] { transform: scale(.92); }
 .js [data-anima].visivel { opacity: 1; transform: none; }
 
+/* títulos: as palavras sobem uma a uma, com um leve giro; as barras "//" entram da esquerda */
+.js [data-anima="palavras"] { opacity: 1; transform: none; }
+.js [data-anima="palavras"] .palavra {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(.7em) rotate(4deg);
+  transform-origin: 0 100%;
+  transition: opacity .55s cubic-bezier(.2,.7,.2,1), transform .65s cubic-bezier(.2,.9,.25,1.15);
+  transition-delay: calc(var(--atraso, 0ms) + var(--i) * 75ms);
+}
+.js [data-anima="palavras"] .palavra--barras { transform: translateX(-1em); }
+.js [data-anima="palavras"].visivel .palavra { opacity: 1; transform: none; }
+.js .hero h1 [data-anima], .js .hero h1 .palavra { will-change: transform; }
+
 /* entrada do topo, assim que a página abre */
 @keyframes entra { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @keyframes risca { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.js .hero .barras, .js .hero h1, .js .hero__sub, .js .hero .botao, .js .hero__nota {
+.js .hero > .wrap > .barras, .js .hero__sub, .js .hero .botao, .js .hero__nota {
   animation: entra .8s cubic-bezier(.2,.7,.2,1) both;
 }
-.js .hero h1 { animation-delay: .08s; }
-.js .hero__sub { animation-delay: .22s; }
-.js .hero .botao { animation-delay: .36s; }
-.js .hero__nota { animation-delay: .5s; }
+.js .hero__sub { animation-delay: .55s; }
+.js .hero .botao { animation-delay: .75s; }
+.js .hero__nota { animation-delay: .9s; }
 
 /* o botão verde respira de leve, chamando o clique */
 @keyframes respira { 0%, 100% { box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 0 0 rgba(169,214,60,.35); } 50% { box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 0 0 10px rgba(169,214,60,0); } }
-.js .botao:not(.botao--linha) { animation-name: entra, respira; animation-duration: .8s, 2.6s; animation-delay: .36s, 1.4s; animation-iteration-count: 1, infinite; animation-fill-mode: both, none; }
+.js .botao:not(.botao--linha) { animation-name: entra, respira; animation-duration: .8s, 2.6s; animation-delay: .75s, 1.8s; animation-iteration-count: 1, infinite; animation-fill-mode: both, none; }
 .js main .dobra .botao:not(.botao--linha) { animation-name: respira; animation-duration: 2.6s; animation-delay: 1s; animation-iteration-count: infinite; animation-fill-mode: none; }
 
 /* fotos e cards se mexem ao passar o mouse */
